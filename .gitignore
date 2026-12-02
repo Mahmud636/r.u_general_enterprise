@@ -1,0 +1,96 @@
+# ============================================
+# PYTHON (Backend)
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Virtual environments — never commit
+backend/venv/
+backend/.venv/
+venv/
+.venv/
+
+# Environment files — CRITICAL, NEVER COMMIT
+.env
+.env.*
+backend/.env
+backend/.env.local
+backend/.env.production
+!.env.example
+!backend/.env.example
+
+# Uploads — user data, never commit
+backend/uploads/
+backend/uploads/avatars/
+backend/uploads/products/
+backend/uploads/settings/
+
+# Flask instance folder
+backend/instance/
+
+# SQLite (if any)
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================
+# NODE (Frontend)
+# ============================================
+node_modules/
+frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Frontend build output
+frontend/dist/
+frontend/build/
+frontend/.vite/
+
+# Environment files — NEVER COMMIT
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+!frontend/.env.example
+
+# ============================================
+# LOGS
+# ============================================
+*.log
+logs/
+
+# ============================================
+# OS
+# ============================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.lnk
+
+# ============================================
+# IDE / EDITORS
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ============================================
+# TEMPORARY
+# ============================================
+tmp/
+temp/
+*.tmp
+*.bak
+all-reports-combined.txt

@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { @apply bg-gray-50 text-gray-800 antialiased; }
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+  /* Hide UI chrome that's always present */
+  aside,
+  header nav,
+  .no-print,
+  button.no-print,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Force white background */
+  body {
+    background: white !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Page setup */
+  @page {
+    margin: 10mm;
+  }
+
+  /* Receipts: if a #receipt-print element exists, ONLY show that */
+  body:has(#receipt-print) * {
+    visibility: hidden;
+  }
+  body:has(#receipt-print) #receipt-print,
+  body:has(#receipt-print) #receipt-print * {
+    visibility: visible;
+  }
+  body:has(#receipt-print) #receipt-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Prevent tables from breaking awkwardly */
+  #receipt-print tr,
+  .print-area tr {
+    page-break-inside: avoid;
+  }
+
+  /* Reports: if a .print-area element exists, it becomes the focus */
+  .print-area {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
